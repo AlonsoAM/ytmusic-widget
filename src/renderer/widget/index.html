@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>YTMusic Widget</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="drag-region">
+      <div id="corner-controls">
+        <div id="volume-wrap" class="popup-wrap">
+          <button id="btn-volume" title="Silenciar / activar sonido" class="icon-btn"></button>
+          <div id="volume-popup" class="popup">
+            <input id="volume-slider" type="range" min="0" max="100" value="100" />
+          </div>
+        </div>
+        <div id="settings-wrap" class="popup-wrap">
+          <button id="btn-settings" title="Apariencia" class="icon-btn"></button>
+          <div id="settings-popup" class="popup">
+            <label class="settings-row">
+              <span>Opacidad</span>
+              <input id="opacity-slider" type="range" min="30" max="100" value="100" />
+            </label>
+            <label class="settings-row settings-checkbox">
+              <input id="blur-checkbox" type="checkbox" />
+              <span>Blur (acrylic, detras del widget)</span>
+            </label>
+          </div>
+        </div>
+        <button id="btn-pin" title="Fijar / no fijar siempre encima" class="icon-btn"></button>
+        <button id="btn-expand" title="Expandir / colapsar" class="icon-btn"></button>
+        <button id="btn-hide" title="Ocultar a la bandeja" class="icon-btn"></button>
+      </div>
+
+      <div id="main-row">
+        <img id="thumbnail" alt="" />
+        <div id="info">
+          <div id="title">Sin reproduccion</div>
+          <div id="artist">Abre YouTube Music y reproduce algo</div>
+        </div>
+        <div id="controls">
+          <button id="btn-shuffle" class="icon-btn icon-btn-sm" title="Aleatorio"></button>
+          <button id="btn-prev" class="icon-btn" title="Anterior"></button>
+          <button id="btn-play" class="icon-btn icon-btn-lg" title="Reproducir / pausar"></button>
+          <button id="btn-next" class="icon-btn" title="Siguiente"></button>
+          <button id="btn-repeat" class="icon-btn icon-btn-sm" title="Repetir"></button>
+        </div>
+      </div>
+
+      <div id="progress-track">
+        <div id="progress-fill"></div>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

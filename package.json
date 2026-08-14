@@ -1,0 +1,48 @@
+{
+  "name": "ytmusic-widget",
+  "version": "1.0.0",
+  "description": "Widget de escritorio para YouTube Music (mini-player siempre visible)",
+  "main": "dist/main/main.js",
+  "author": "Alonso Anchante",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AlonsoAM/ytmusic-widget.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-renderer.js",
+    "dev": "npm run build && electron .",
+    "dist": "npm run build && electron-builder",
+    "fix-electron": "powershell -ExecutionPolicy Bypass -File scripts/fix-electron-install.ps1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {},
+  "build": {
+    "appId": "com.alonso.ytmusicwidget",
+    "productName": "YTMusic Widget",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
